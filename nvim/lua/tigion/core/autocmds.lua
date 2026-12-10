@@ -12,7 +12,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = vim.api.nvim_create_augroup('highlight_yank', { clear = true }),
   callback = function()
     -- Highlights yanked text.
-    vim.hl.on_yank({ higroup = 'Visual' })
+    vim.hl.hl_op({ higroup = 'Visual' })
 
     -- Copy within Neovim over SSH (Tmux):
     -- - Copies yanked text to system clipboard using OSC52.
