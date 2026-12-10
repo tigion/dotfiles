@@ -14,6 +14,7 @@ esac
 case "$allow_passthrough_pane" in
   "all") passthrough="" ;;
   "on") passthrough="" ;;
+  *) passthrough="" ;;
 esac
 
 clipboard=""
