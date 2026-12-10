@@ -47,7 +47,14 @@ keymap.set('n', '<Leader>tos', '<Cmd>setlocal spell!<CR>', { desc = 'Toggle spel
 
 -- Goodies ---------------------------------------------------------------------
 
-keymap.set('n', '<Esc><Esc>', '<Cmd>noh<CR>', { desc = 'Remove search highlights' })
+-- keymap.set('n', '<Esc><Esc>', '<Cmd>noh<CR>', { desc = 'Remove search highlights' })
+vim.keymap.set('n', '<Esc><Esc>', function()
+  -- Clear search highlights
+  vim.cmd('noh')
+  -- Clear multicursor cursors
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
+end, { desc = 'Clear search highlights and multicursors' })
+
 keymap.set('i', 'jj', '<Esc>', { desc = 'Exit insert mode' })
 keymap.set('i', 'jk', '<Esc><Cmd>w<CR>', { desc = 'Exit insert mode and save' })
 keymap.set('i', '<C-c>', '<Esc>', { desc = 'Exit insert mode' })
