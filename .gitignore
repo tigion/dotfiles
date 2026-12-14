@@ -13,9 +13,10 @@ vim/.vim/pack/*
 vim/.vim/spell/*
 
 # nvim
-nvim/**/.luarc.json
-nvim/lazy-lock.json
-nvim/spell/*
+nvim*/**/.luarc.json
+nvim*/**/nvim-pack-lock.json
+nvim*/lazy-lock.json
+nvim*/spell/*
 
 # Homebrew
 Brewfile.lock.json
