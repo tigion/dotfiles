@@ -1,5 +1,6 @@
--- Keymaps
--- with useful keymaps from devaslife, ThePrimeagen, LazyVim, *
+-- KEYMAPS --
+--
+-- See `:h vim.keymap.set()`, `:h mapping`, `:h keycodes`
 
 -- NOTE: `:h <Cmd>`, `:h :` for more info
 -- - The <Cmd> pseudokey begins a "command mapping", which executes the command
@@ -11,12 +12,21 @@
 
 local keymap = vim.keymap
 
-local toggle = require('tigion.core.util').toggle
+local toggle = require('tigion.utils.toggle')
 
--- Set <space> as the leader key
--- NOTE: Must happen before plugins are required (otherwise wrong leader will be used)
-vim.g.mapleader = ' '
-vim.g.maplocalleader = ' '
+-- Keyboard scpecific
+--
+-- NOTE: Some special prev/next keymaps for a German keyboard layout.
+--       - `ü`, `+` -> `[`, `]`
+--       - `Ü`, `Ä` -> `{`, `}` (for `*` the default behaviour is used)
+--
+-- Exchanges the meaning of the characters `ü+ÜÄ` to `[]{}` in Normal mode.
+vim.o.langmap = 'ü[+]Ü{Ä}'
+-- The following remaps are necessary for the special keymaps.
+vim.keymap.set('n', 'ü', '[', { remap = true })
+vim.keymap.set('n', 'üü', '[[', { remap = true })
+vim.keymap.set('n', 'Ü', '{', { remap = true })
+vim.keymap.set('n', 'Ä', '}', { remap = true })
 
 -- Options ---------------------------------------------------------------------
 -- NOTE:
@@ -34,26 +44,23 @@ keymap.set('', '<F10>', '<Cmd>set spell!<CR>', { desc = 'Toggle spell checking' 
 
 -- Local options
 keymap.set('n', '<Leader>tow', '<Cmd>setlocal wrap!<CR>', { desc = 'Toggle line wrap (local)' })
-keymap.set('n', '<Leader>ton', function()
-  -- Toggle line numbers between absolute, relative and off.
-  if vim.wo.number then
-    if vim.wo.relativenumber then vim.wo.number = false end
-    vim.wo.relativenumber = not vim.wo.relativenumber
-  else
-    vim.wo.number = true
-  end
-end, { desc = 'Toggle line numbers (local)' })
+keymap.set('n', '<Leader>ton', require('tigion.utils.toggle').line_numbers, { desc = 'Toggle line numbers (local)' })
 keymap.set('n', '<Leader>tos', '<Cmd>setlocal spell!<CR>', { desc = 'Toggle spell checking (local)' })
 
 -- Goodies ---------------------------------------------------------------------
 
--- keymap.set('n', '<Esc><Esc>', '<Cmd>noh<CR>', { desc = 'Remove search highlights' })
+-- Ctrl-L replacement. See `nvim --clean` and `:map <C-L>` for original mapping.
+local multicursor_ns = vim.api.nvim_create_namespace('nvim.multicursor')
 vim.keymap.set('n', '<Esc><Esc>', function()
   -- Clear search highlights
-  vim.cmd('noh')
+  vim.cmd.nohlsearch()
+  -- Clear diff
+  vim.cmd.diffupdate()
   -- Clear multicursor cursors
-  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace('nvim.multicursor'), 0, -1)
-end, { desc = 'Clear search highlights and multicursors' })
+  vim.api.nvim_buf_clear_namespace(0, multicursor_ns, 0, -1)
+  -- Redraw screen
+  vim.cmd.redraw({ bang = true })
+end, { desc = 'Clear highlights, diff, multicursors and redraw' })
 
 keymap.set('i', 'jj', '<Esc>', { desc = 'Exit insert mode' })
 keymap.set('i', 'jk', '<Esc><Cmd>w<CR>', { desc = 'Exit insert mode and save' })
@@ -197,8 +204,8 @@ keymap.set('n', '<C-w><Right>', '<Cmd>vertical resize +2<CR>', { desc = 'Increas
 
 -- Terminal --------------------------------------------------------------------
 
-keymap.set('t', 'jk', '<C-\\><C-n>', { desc = 'Exit insert mode' })
-keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit insert mode' })
+keymap.set('t', 'jk', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
 -- Other -----------------------------------------------------------------------
 

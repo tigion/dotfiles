@@ -1,8 +1,11 @@
---print("Hello from lua/tigion/init.lua")
+-- NOTE: Experimental UI2. Needs testing.
+--       - syntax highlight in command line
+-- require('vim._core.ui2').enable({})
 
--- core
+-- Core
 require('tigion.core')
 
--- plugins
-IS_ALLOWED_PLUGIN = require('tigion.core.util').check.is_allowed_host()
-require('tigion.lazy')
+-- Plugins
+require('tigion.utils.plugin').refresh_stats()
+require('tigion.utils.plugin').fetch_updates()
+IS_ALLOWED_PLUGIN = require('tigion.utils.check').is_allowed_host()
