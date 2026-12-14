@@ -1,0 +1,27 @@
+/* colors */
+
+body {
+  color: #f00;
+  color: rgb(255, 0, 0);
+  color: rgb(192, 0, 0);
+  color: rgb(128, 0, 0);
+  color: rgb(64, 0, 0);
+  color: rgb(0, 0, 0);
+  color: rgba(255, 0, 0, 1);
+  color: rgba(255, 0, 0, 0.75);
+  color: rgba(255, 0, 0, 0.5);
+  color: rgba(255, 0, 0, 0.25);
+  color: rgba(255, 0, 0, 0);
+  color: hsl(0, 50%, 80%);
+  color: hsl(120, 100%, 50%);
+  color: hsla(120, 100%, 50%, 1);
+  color: hsla(120, 100%, 50%, 0.75);
+  color: hsla(120, 100%, 50%, 0.5);
+  color: hsla(120, 100%, 50%, 0.25);
+  color: hsla(120, 100%, 50%, 0);
+  color: cmyk(100%, 100%, 0%, 0%);
+  color: cmyk(100%, 100%, 0%, 25%);
+  color: cmyk(100%, 100%, 0%, 50%);
+  color: cmyk(100%, 100%, 0%, 75%);
+  color: cmyk(100%, 100%, 0%, 100%);
+}
