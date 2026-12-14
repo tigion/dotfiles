@@ -1,0 +1,3 @@
+[build]
+# Prevents the use of Rosetta translation during container builds.
+rosetta = false # Default: true
