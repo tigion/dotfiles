@@ -71,7 +71,7 @@ if [[ "$INSTALL_CONFIG" == "true" ]]; then
   use_httpie
   use_kitty
   use_lazygit
-  use_neovim
+  # use_neovim
   use_ssh
   use_tmux
   use_vim

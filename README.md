@@ -17,19 +17,6 @@ It's mainly about my **Neovim** configuration and some CLI tools I use.
 > The _install.sh_ and _update.sh_ are currently only for macOS and partly
 > Ubuntu Linux.
 
-## Good to know
-
-I use a German keyboard layout (qwertz), so I have adjusted some key mappings.
-
-> [!NOTE]
-> With `opt.langmap = 'ü[+]Ü{Ä}'` I exchanged the meaning of the characters
-> `ü+ÜÄ` to `[]{}` in Normal mode.
->
-> - `ü`, `+` -> `[`, `]`
-> - `Ü`, `Ä` -> `{`, `}` (for `*` the default behaviour is used)
-
-- [My Neovim keymaps](nvim/docs/keymaps.md)
-
 ## Usage
 
 > [!NOTE]
